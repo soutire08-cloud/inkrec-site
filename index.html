@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一镜录 · InkRec — 一镜到底的轻量录课工具</title>
+  <style>
+    :root { --bg: #0f1117; --card: #181b24; --text: #f3f4f6; --muted: #9ca3af; --accent: #6366f1; --border: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    .lang-btn { margin-left: 18px; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 12px; }
+    .hero { padding: 56px 0 40px; text-align: center; }
+    .hero h1 { font-size: 38px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.03em; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+    .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 13px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: #d1d5db; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .pricing { margin-top: 48px; }
+    .pricing h2 { font-size: 22px; margin-bottom: 16px; text-align: center; }
+    .price-val { font-size: 28px; font-weight: 700; margin: 8px 0; color: #fff; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
+    footer a:hover { color: var(--text); }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="zh"] { display: none; }
+    body.en [data-lang="en"] { display: block; }
+    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+    span[data-lang="zh"], a[data-lang="zh"] { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">一镜录 <span>InkRec</span></div>
+      <nav>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <button class="lang-btn" onclick="document.body.classList.toggle('en')">中 / EN</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1 data-lang="zh">一镜到底，录完即发</h1>
+      <h1 data-lang="en">One-Take Screen Recording, Ready to Share</h1>
+      <p data-lang="zh">专为讲课、演示与教学打造的 macOS 原生录屏工具。零剪辑负担、低内存高流畅、100% 本地离线直出 MP4。</p>
+      <p data-lang="en">A native macOS screen recorder built for teachers and presenters. Zero editing overhead, low memory footprint, 100% local MP4 export.</p>
+      <div class="badges">
+        <span class="badge"><span data-lang="zh">macOS 15+ 原生 Swift</span><span data-lang="en">Native Swift · macOS 15+</span></span>
+        <span class="badge"><span data-lang="zh">零第三方库 · 低配流畅</span><span data-lang="en">Zero Third-Party Bloat</span></span>
+        <span class="badge"><span data-lang="zh">100% 本地离线 · 零数据上传</span><span data-lang="en">100% Offline · Zero Tracking</span></span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3 data-lang="zh">讲错即重录，免后期剪辑</h3>
+        <h3 data-lang="en">Instant Segment Retake</h3>
+        <p data-lang="zh">全局快捷键一键丢弃当前讲错的片段并自动回滚计时，暂停不入画，录完直接生成可发布的 MP4。</p>
+        <p data-lang="en">Drop a mistake mid-lesson with one global shortcut and roll back the timer cleanly—no post-production timeline needed.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">跨应用标注与 2 秒激光笔</h3>
+        <h3 data-lang="en">Cross-App Annotation &amp; Laser</h3>
+        <p data-lang="zh">在任意 PDF、PPT、白板或网页上方直接画线、方框、箭头、荧光笔、聚光灯与自动消散激光笔，工具条不入画。</p>
+        <p data-lang="en">Draw over any slide, PDF, or browser with auto-fading laser pointer, spotlight, shapes, and mouse pass-through toggle.</p>
+      </div>
+      <div class="card">
+        <h3 data-lang="zh">离线 AI 虚化与无绿幕抠像</h3>
+        <h3 data-lang="en">On-Device AI Portrait Cutout</h3>
+        <p data-lang="zh">基于 Apple Vision 端侧计算，支持原画、背景虚化与无绿幕悬浮人像，低配与低电量模式自动降载省内存。</p>
+        <p data-lang="en">Powered by Apple Vision on-device: switch between Original, Blur, or green-screen-free Cutout with adaptive low-power scaling.</p>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <h2 data-lang="zh">透明定价 · 7 天全功能免费试用</h2>
+      <h2 data-lang="en">Simple Pricing · 7-Day Free Trial</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span data-lang="zh">年度版</span><span data-lang="en">Annual</span></h3>
+          <div class="price-val"><span data-lang="zh">¥18 / 年</span><span data-lang="en">$18 / yr</span></div>
+          <p data-lang="zh">含 7 天免费试用，随时可通过 Apple ID 取消订阅。</p>
+          <p data-lang="en">Includes 7-day free trial. Cancel anytime via your Apple Account.</p>
+        </div>
+        <div class="card">
+          <h3><span data-lang="zh">终身买断</span><span data-lang="en">Lifetime</span></h3>
+          <div class="price-val"><span data-lang="zh">¥59</span><span data-lang="en">$69</span></div>
+          <p data-lang="zh">一次付费，永久拥有 Mac 版全部专业录课功能，无水印、不限时长。</p>
+          <p data-lang="en">One-time purchase for Mac. No watermarks, no time limits, no recurring fees.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 一镜录 / InkRec</div>
+      <div>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
