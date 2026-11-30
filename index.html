@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一镜录 · InkRec — 一镜到底的轻量录课工具</title>
+  <title>一镜录 · InkRec — 一镜到底的纯原生本地录课工具</title>
   <style>
     :root { --bg: #0f1117; --card: #181b24; --text: #f3f4f6; --muted: #9ca3af; --accent: #6366f1; --border: rgba(255,255,255,0.1); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 28px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
     .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     .brand span { color: var(--accent); }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
     nav a:hover { color: var(--text); }
-    .lang-btn { margin-left: 18px; background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 12px; }
-    .hero { padding: 56px 0 40px; text-align: center; }
-    .hero h1 { font-size: 38px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.03em; }
-    .hero p { font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+    .lang-group { display: inline-flex; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 2px; }
+    .lang-btn { background: transparent; color: var(--muted); border: none; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 12px; }
+    .lang-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .hero { padding: 52px 0 36px; text-align: center; }
+    .hero h1 { font-size: 36px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.03em; }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 660px; margin: 0 auto 26px; }
     .badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .badge { font-size: 13px; padding: 6px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: #d1d5db; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
@@ -30,33 +33,37 @@
     footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
     footer a { color: var(--muted); text-decoration: none; margin-right: 16px; }
     footer a:hover { color: var(--text); }
-    [data-lang="en"] { display: none; }
-    body.en [data-lang="zh"] { display: none; }
-    body.en [data-lang="en"] { display: block; }
-    body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
-    span[data-lang="zh"], a[data-lang="zh"] { display: inline; }
+    [data-lang] { display: none; }
+    body.lang-zh [data-lang="zh"], body.lang-en [data-lang="en"], body.lang-ja [data-lang="ja"] { display: block; }
+    body.lang-zh span[data-lang="zh"], body.lang-en span[data-lang="en"], body.lang-ja span[data-lang="ja"] { display: inline; }
   </style>
 </head>
-<body>
+<body class="lang-zh">
   <div class="wrap">
     <header>
       <div class="brand">一镜录 <span>InkRec</span></div>
       <nav>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
-        <button class="lang-btn" onclick="document.body.classList.toggle('en')">中 / EN</button>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <div class="lang-group">
+          <button class="lang-btn active" data-set-lang="zh">中文</button>
+          <button class="lang-btn" data-set-lang="en">EN</button>
+          <button class="lang-btn" data-set-lang="ja">日本語</button>
+        </div>
       </nav>
     </header>
 
     <section class="hero">
       <h1 data-lang="zh">一镜到底，录完即发</h1>
       <h1 data-lang="en">One-Take Screen Recording, Ready to Share</h1>
-      <p data-lang="zh">专为讲课、演示与教学打造的 macOS 原生录屏工具。零剪辑负担、低内存高流畅、100% 本地离线直出 MP4。</p>
-      <p data-lang="en">A native macOS screen recorder built for teachers and presenters. Zero editing overhead, low memory footprint, 100% local MP4 export.</p>
+      <h1 data-lang="ja">ワンテイクで録画、そのまま公開</h1>
+      <p data-lang="zh">专为老师、讲师与知识创作者打造的纯原生录课工具（支持 macOS 15+ 与 Windows 10/11）。零剪辑负担、超低内存占用、100% 本地离线直出 MP4。</p>
+      <p data-lang="en">A pure native screen recorder built for teachers and creators (macOS 15+ &amp; Windows 10/11). Zero editing overhead, ultra-low memory footprint, 100% local offline MP4 export.</p>
+      <p data-lang="ja">講師・クリエイター向けの純ネイティブ画面録画アプリ（macOS 15+・Windows 10/11 対応）。編集不要、超省メモリ、100% ローカル処理で高画質 MP4 を書き出します。</p>
       <div class="badges">
-        <span class="badge"><span data-lang="zh">macOS 15+ 原生 Swift</span><span data-lang="en">Native Swift · macOS 15+</span></span>
-        <span class="badge"><span data-lang="zh">零第三方库 · 低配流畅</span><span data-lang="en">Zero Third-Party Bloat</span></span>
-        <span class="badge"><span data-lang="zh">100% 本地离线 · 零数据上传</span><span data-lang="en">100% Offline · Zero Tracking</span></span>
+        <span class="badge"><span data-lang="zh">macOS 15+ · Windows 10/11 纯原生</span><span data-lang="en">Pure Native · macOS &amp; Windows</span><span data-lang="ja">macOS・Windows 純ネイティブ</span></span>
+        <span class="badge"><span data-lang="zh">零 Electron 臃肿 · 31 MB 极速待机</span><span data-lang="en">Zero Electron Bloat · Ultra Light</span><span data-lang="ja">超軽量設計・高速起動</span></span>
+        <span class="badge"><span data-lang="zh">100% 本地离线 · 零数据上传</span><span data-lang="en">100% Offline · Zero Tracking</span><span data-lang="ja">100% オフライン・追跡ゼロ</span></span>
       </div>
     </section>
 
@@ -64,38 +71,47 @@
       <div class="card">
         <h3 data-lang="zh">讲错即重录，免后期剪辑</h3>
         <h3 data-lang="en">Instant Segment Retake</h3>
-        <p data-lang="zh">全局快捷键一键丢弃当前讲错的片段并自动回滚计时，暂停不入画，录完直接生成可发布的 MP4。</p>
-        <p data-lang="en">Drop a mistake mid-lesson with one global shortcut and roll back the timer cleanly—no post-production timeline needed.</p>
+        <h3 data-lang="ja">言い間違えても即リテイク</h3>
+        <p data-lang="zh">全局快捷键一键丢弃当前讲错的片段并精确回滚计时，暂停不入画，录完无损拼接直出可发布的 MP4。</p>
+        <p data-lang="en">Drop a mistake mid-lesson with one global shortcut and roll back the timer cleanly—lossless segment merge straight to MP4.</p>
+        <p data-lang="ja">グローバルショートカットで直前の失敗区間だけを破棄してタイマーを巻き戻し。編集ソフト不要でそのまま MP4 出力。</p>
       </div>
       <div class="card">
         <h3 data-lang="zh">跨应用标注与 2 秒激光笔</h3>
         <h3 data-lang="en">Cross-App Annotation &amp; Laser</h3>
-        <p data-lang="zh">在任意 PDF、PPT、白板或网页上方直接画线、方框、箭头、荧光笔、聚光灯与自动消散激光笔，工具条不入画。</p>
-        <p data-lang="en">Draw over any slide, PDF, or browser with auto-fading laser pointer, spotlight, shapes, and mouse pass-through toggle.</p>
+        <h3 data-lang="ja">画面直接ペン注釈＆レーザー</h3>
+        <p data-lang="zh">在任意 PDF、PPT、白板或浏览器上方直接画笔、直线、方框、箭头、荧光笔、聚光灯与自动消散激光笔，工具条不入画。</p>
+        <p data-lang="en">Draw over any slide, PDF, or browser with auto-fading laser pointer, spotlight, shapes, and instant mouse pass-through.</p>
+        <p data-lang="ja">PDF・スライド・ブラウザ上に直接書き込み。2 秒で消えるレーザーやスポットライトも対応し、ツールバーは録画に映りません。</p>
       </div>
       <div class="card">
-        <h3 data-lang="zh">离线 AI 虚化与无绿幕抠像</h3>
-        <h3 data-lang="en">On-Device AI Portrait Cutout</h3>
-        <p data-lang="zh">基于 Apple Vision 端侧计算，支持原画、背景虚化与无绿幕悬浮人像，低配与低电量模式自动降载省内存。</p>
-        <p data-lang="en">Powered by Apple Vision on-device: switch between Original, Blur, or green-screen-free Cutout with adaptive low-power scaling.</p>
+        <h3 data-lang="zh">端侧无绿幕抠像与演播室美颜</h3>
+        <h3 data-lang="en">On-Device Cutout &amp; Studio Beauty</h3>
+        <h3 data-lang="ja">オンデバイス切り抜き＆美肌</h3>
+        <p data-lang="zh">端侧零拷贝 GPU 渲染，支持原画、光学虚化、无绿幕透明抠像、换背景、自然演播室美颜与一键全屏特写切换。</p>
+        <p data-lang="en">Zero-copy GPU pipeline with Original, Optical Blur, green-screen-free Cutout, custom backdrops, natural beauty, and one-key closeup zoom.</p>
+        <p data-lang="ja">ゼロコピー GPU 処理で背景ぼかし・グリーンバック不要の切り抜き・背景置換・自然な美肌・ワンキー全画面クローズアップに対応。</p>
       </div>
     </section>
 
     <section class="pricing">
       <h2 data-lang="zh">透明定价 · 7 天全功能免费试用</h2>
       <h2 data-lang="en">Simple Pricing · 7-Day Free Trial</h2>
+      <h2 data-lang="ja">シンプルな料金・7日間無料トライアル</h2>
       <div class="grid">
         <div class="card">
-          <h3><span data-lang="zh">年度版</span><span data-lang="en">Annual</span></h3>
-          <div class="price-val"><span data-lang="zh">¥18 / 年</span><span data-lang="en">$18 / yr</span></div>
-          <p data-lang="zh">含 7 天免费试用，随时可通过 Apple ID 取消订阅。</p>
-          <p data-lang="en">Includes 7-day free trial. Cancel anytime via your Apple Account.</p>
+          <h3><span data-lang="zh">年度版</span><span data-lang="en">Annual</span><span data-lang="ja">年額プラン</span></h3>
+          <div class="price-val"><span data-lang="zh">¥18 / 年</span><span data-lang="en">$18 / yr</span><span data-lang="ja">$18 / 年</span></div>
+          <p data-lang="zh">含 7 天免费试用，随时可通过 Apple / Microsoft 账户取消订阅。</p>
+          <p data-lang="en">Includes 7-day free trial. Cancel anytime via your Apple or Microsoft account.</p>
+          <p data-lang="ja">7日間の無料トライアル付き。Apple / Microsoft アカウントからいつでも解約できます。</p>
         </div>
         <div class="card">
-          <h3><span data-lang="zh">终身买断</span><span data-lang="en">Lifetime</span></h3>
-          <div class="price-val"><span data-lang="zh">¥59</span><span data-lang="en">$69</span></div>
-          <p data-lang="zh">一次付费，永久拥有 Mac 版全部专业录课功能，无水印、不限时长。</p>
-          <p data-lang="en">One-time purchase for Mac. No watermarks, no time limits, no recurring fees.</p>
+          <h3><span data-lang="zh">终身买断</span><span data-lang="en">Lifetime</span><span data-lang="ja">買い切り（永久版）</span></h3>
+          <div class="price-val"><span data-lang="zh">¥59</span><span data-lang="en">$69</span><span data-lang="ja">$69</span></div>
+          <p data-lang="zh">一次付费，永久拥有当前平台全部专业录课功能，无水印、不限时长。</p>
+          <p data-lang="en">One-time purchase. No watermarks, no time limits, no recurring fees.</p>
+          <p data-lang="ja">1回のお支払いで全機能を永久利用。透かしなし・録画時間無制限。</p>
         </div>
       </div>
     </section>
@@ -103,10 +119,21 @@
     <footer>
       <div>© 2026 一镜录 / InkRec</div>
       <div>
-        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span></a>
-        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span></a>
+        <a href="privacy.html"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span><span data-lang="ja">プライバシーポリシー</span></a>
+        <a href="support.html"><span data-lang="zh">技术支持</span><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
       </div>
     </footer>
   </div>
+  <script>
+    function setLang(l) {
+      document.body.className = 'lang-' + l;
+      document.documentElement.lang = l === 'zh' ? 'zh-Hans' : l;
+      document.querySelectorAll('[data-set-lang]').forEach(b => b.classList.toggle('active', b.dataset.setLang === l));
+    }
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+    const navLang = (navigator.language || '').toLowerCase();
+    if (navLang.startsWith('ja')) setLang('ja');
+    else if (!navLang.startsWith('zh')) setLang('en');
+  </script>
 </body>
 </html>
