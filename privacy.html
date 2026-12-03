@@ -39,11 +39,11 @@
 
     <h2>1. 系统权限用途 / System Permissions / システム権限の用途</h2>
     <ul>
-      <li><strong>屏幕与系统音频录制（Screen &amp; System Audio — macOS / Windows）</strong>：仅用于将你主动选择的屏幕、区域或课件窗口写入本机 MP4 文件，数据永不离开本机。</li>
-      <li><strong>麦克风（Microphone — macOS / iPadOS / Windows）</strong>：仅在你开启麦克风录制时用于本地收录讲解音频与实时电平显示，绝不上传网络。</li>
-      <li><strong>摄像头（Camera — macOS / iPadOS / Windows）</strong>：仅在你手动开启画中画镜头时用于本机画面显示与端侧背景虚化/抠像/美颜，所有图像计算均在你的本地 GPU/NPU 上完成。</li>
-      <li><strong>相册写入权限（Photos Add-Only — iPadOS `NSPhotoLibraryAddUsageDescription`）</strong>：仅用于在你主动点击「分享 / 保存」时将本地生成的课程 MP4 保存到你的系统相册；应用不会读取你的现有照片库。</li>
-      <li><strong>本地文件与 PDF 课件（Files &amp; User-Selected Folder — macOS / iPadOS / Windows）</strong>：仅用于打开你主动导入的 PDF 课件，以及保存你录制的 MP4 视频与导出的带笔迹 PDF（macOS 通过系统 Security-Scoped Bookmarks 记住位置；iPadOS 将成品保存于本机「文件」App 的 InkRec 目录）。</li>
+      <li><strong>屏幕与系统音频录制（Screen &amp; System Audio — macOS / Windows）</strong>：仅用于将你主动选择的屏幕、区域或课件窗口写入本机 MP4 文件，数据永不离开本机。<br><em>Only used locally to record the screen, region, or window you explicitly choose into an MP4 file on your device. / 選択した画面・領域・ウィンドウをローカル MP4 ファイルへ録画するためだけに使用します。</em></li>
+      <li><strong>麦克风（Microphone — macOS / iPadOS / Windows）</strong>：仅在你开启麦克风录制时用于本地收录讲解音频与实时电平显示，绝不上传网络。<br><em>Only used locally to record narration audio and render the live level meter when enabled. / マイク録音がオンの場合のみ、音声収録とレベル表示にローカルで使用します。</em></li>
+      <li><strong>摄像头（Camera — macOS / iPadOS / Windows）</strong>：仅在你手动开启画中画镜头时用于本机画面显示与端侧背景虚化/抠像/美颜，所有图像计算均在你的本地 GPU/NPU 上完成。<br><em>Only used locally when you enable the teacher PiP camera; all background blur/cutout/beauty processing runs on-device. / ワイプカメラ有効時のみローカルで映像処理（背景ぼかし・切り抜き・美肌補正）を行います。</em></li>
+      <li><strong>相册写入权限（Photos Add-Only — iPadOS <code>NSPhotoLibraryAddUsageDescription</code>）</strong>：仅用于在你主动点击「分享 / 保存」时将本地生成的课程 MP4 保存到你的系统相册；应用不会读取你的现有照片库。<br><em>Add-only write permission used strictly when you save an exported MP4 to Photos; InkRec never reads your photo library. / 書き出した MP4 を写真アプリへ保存する際のみ使用し、既存の写真ライブラリは一切読み取りません。</em></li>
+      <li><strong>本地文件与 PDF 课件（Files &amp; User-Selected Folder — macOS / iPadOS / Windows）</strong>：仅用于打开你主动导入的 PDF 课件，以及保存你录制的 MP4 视频与导出的带笔迹 PDF（macOS 通过系统 Security-Scoped Bookmarks 记住位置；iPadOS 将成品保存于本机「文件」App 的 InkRec 目录）。<br><em>Used strictly to open PDF slides you select and save your recorded MP4s and annotated PDFs locally. / 選択した PDF スライドの読み込みと、録画 MP4・注釈付き PDF のローカル保存にのみ使用します。</em></li>
     </ul>
 
     <h2>2. 应用内购买 / In-App Purchases / アプリ内課金</h2>
@@ -54,9 +54,12 @@
     <h2>3. 本地诊断日志 / Local Diagnostics / ローカル診断ログ</h2>
     <p>为便于排查本机音视频设备与编码器状态，桌面版会在本机缓存目录（macOS：<code>~/Library/Caches/InkRec/diag.log</code>；Windows：<code>%LOCALAPPDATA%\InkRec\diag.log</code>）记录受容量上限控制并已脱敏的简短启动与错误诊断信息（不含视频画面、音频内容、个人文件名或账户信息）。该日志仅留存于你的设备本地，绝不会自动发送给开发者。</p>
     <p>For local troubleshooting of audio/video capture states, desktop versions write size-capped, redacted local diagnostic entries (no video, audio, personal filenames, or account data) solely to your device cache. Logs are never transmitted automatically.</p>
+    <p>音声・映像デバイスの状態確認のため、デスクトップ版はサイズ上限付きかつ匿名化された診断ログ（映像・音声・個人ファイル名・アカウント情報は含みません）を端末キャッシュのみに保存し、外部へ自動送信することはありません。</p>
 
     <h2>4. 联系我们 / Contact / お問い合わせ</h2>
     <p>如对本隐私政策有任何疑问，请通过 <a href="support.html">技术支持页面</a> 或发送邮件至 <a href="mailto:soutire08@163.com"><strong>soutire08@163.com</strong></a> 与我们联系。</p>
+    <p>Questions about this Privacy Policy? Visit our <a href="support.html">Support page</a> or email <a href="mailto:soutire08@163.com"><strong>soutire08@163.com</strong></a>.</p>
+    <p>本ポリシーに関するお問い合わせは <a href="support.html">サポートページ</a> または <a href="mailto:soutire08@163.com"><strong>soutire08@163.com</strong></a> までご連絡ください。</p>
   </div>
 </body>
 </html>
